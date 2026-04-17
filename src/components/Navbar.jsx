@@ -49,13 +49,13 @@ const Navbar = () => {
           {/* Desktop Centered Pill Navigation */}
           <div className="hidden md:flex gap-6 lg:gap-8 items-center bg-glass-bg backdrop-blur-xl border border-glass-border px-6 py-2.5 rounded-full absolute left-1/2 -translate-x-1/2">
             {['About', 'Skills', 'Projects'].map((item) => (
-               <a 
+               <Link 
                 key={item} 
-                href={isHome ? `#${item.toLowerCase()}` : `/#${item.toLowerCase()}`} 
+                to={`/${item.toLowerCase()}`} 
                 className={`text-sm font-medium transition-colors ${isDark ? 'text-gray-300 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`}
               >
                 {item}
-              </a>
+              </Link>
             ))}
             
             {/* More Dropdown */}
@@ -208,14 +208,14 @@ const Navbar = () => {
           >
             <div className="flex flex-col mb-8 gap-2">
               {['About', 'Skills', 'Projects'].map((item) => (
-                <a 
+                <Link 
                   key={item} 
-                  href={isHome ? `#${item.toLowerCase()}` : `/#${item.toLowerCase()}`} 
+                  to={`/${item.toLowerCase()}`} 
                   onClick={closeMobileMenu}
                   className={`text-2xl font-bold py-4 border-b ${isDark ? 'text-white border-white/10' : 'text-slate-900 border-black/10'}`}
                 >
                   {item}
-                </a>
+                </Link>
               ))}
               
               <Link 

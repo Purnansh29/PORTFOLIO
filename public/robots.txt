@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://purnanshpatel.vercel.app/sitemap.xml

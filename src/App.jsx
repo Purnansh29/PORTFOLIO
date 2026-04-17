@@ -31,6 +31,13 @@ function App() {
           <Navbar />
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<HomePage />} />
+            <Route path="/skills" element={<HomePage />} />
+            <Route path="/experience" element={<HomePage />} />
+            <Route path="/projects" element={<HomePage />} />
+            <Route path="/certificates" element={<HomePage />} />
+            <Route path="/contact" element={<HomePage />} />
+            
             <Route path="/links" element={<LinksPage />} />
             <Route path="/booking" element={<BookingPage />} />
           </Routes>

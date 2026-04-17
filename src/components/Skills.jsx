@@ -1,61 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
-import {
-  SiHtml5, SiJavascript, SiReact, SiTailwindcss,
-  SiNodedotjs, SiCplusplus, SiGit, SiGithub
-} from 'react-icons/si';
-import { FiCode, FiLayers, FiServer, FiCpu } from 'react-icons/fi';
-import { BsLightbulb } from 'react-icons/bs';
-
-const skillsData = [
-  {
-    category: 'Frontend',
-    icon: <FiLayers size={22} />,
-    accent: '#38bdf8',
-    glow: 'rgba(56,189,248,0.15)',
-    border: 'rgba(56,189,248,0.3)',
-    skills: [
-      { name: 'HTML5', icon: <SiHtml5 />, color: '#E34F26' },
-      { name: 'CSS3', icon: <FiCode />, color: '#1572B6' },
-      { name: 'JavaScript (ES6+)', icon: <SiJavascript />, color: '#F7DF1E' },
-      { name: 'React.js', icon: <SiReact />, color: '#61DAFB' },
-      { name: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#06B6D4' },
-      { name: 'Responsive Design', icon: <FiCode />, color: '#a78bfa' },
-      { name: 'UI/UX Basics', icon: <BsLightbulb />, color: '#f472b6' },
-    ],
-  },
-  {
-    category: 'Backend',
-    icon: <FiServer size={22} />,
-    accent: '#4ade80',
-    glow: 'rgba(74,222,128,0.15)',
-    border: 'rgba(74,222,128,0.3)',
-    skills: [
-      { name: 'Node.js', icon: <SiNodedotjs />, color: '#339933' },
-      { name: 'Express.js', icon: <FiServer />, color: '#aaaaaa' },
-      { name: 'REST API', icon: <FiServer />, color: '#fb923c' },
-      { name: 'CRUD Operations', icon: <FiCode />, color: '#a3e635' },
-      { name: 'JSON Handling', icon: <FiCode />, color: '#facc15' },
-      { name: 'Authentication', icon: <FiCode />, color: '#c084fc' },
-    ],
-  },
-  {
-    category: 'Problem Solving',
-    icon: <FiCpu size={22} />,
-    accent: '#f87171',
-    glow: 'rgba(248,113,113,0.15)',
-    border: 'rgba(248,113,113,0.3)',
-    skills: [
-      { name: 'C++', icon: <SiCplusplus />, color: '#00599C' },
-      { name: 'Data Structures', icon: <FiCpu />, color: '#f87171' },
-      { name: 'Algorithms', icon: <FiCode />, color: '#fb923c' },
-      { name: 'Git', icon: <SiGit />, color: '#F05032' },
-      { name: 'GitHub', icon: <SiGithub />, color: '#ffffff' },
-      { name: 'LeetCode', icon: <FiCode />, color: '#FFA116' },
-    ],
-  },
-];
+import { fetchSkills } from '../api';
 
 const containerVariants = {
   hidden: {},
@@ -79,6 +25,11 @@ const chipVariants = {
 const Skills = () => {
   const { isDark } = useTheme();
   const [hoveredSkill, setHoveredSkill] = useState(null);
+  const [skillsData, setSkillsData] = useState([]);
+
+  useEffect(() => {
+    fetchSkills().then(setSkillsData);
+  }, []);
 
   return (
     <section

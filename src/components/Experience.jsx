@@ -1,27 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
-
-const timelineData = [
-  {
-    year: "2024 - Present",
-    title: "Started B.Tech in CS",
-    description: "Began my deeper formalized education in Computer Science, focusing on algorithms, data structures, and modern software engineering practices."
-  },
-  {
-    year: "2024",
-    title: "Dived into React & Tailwind",
-    description: "Expanded my frontend capabilities by learning React.js and Tailwind CSS, building responsive and fast web applications."
-  },
-  {
-    year: "2023",
-    title: "Started Web Development",
-    description: "Focused heavily on active learning by building actual clones and functional web applications to solidify my programming basics with HTML, CSS, and JS."
-  }
-];
+import { fetchExperience } from '../api';
 
 const Experience = () => {
   const { isDark } = useTheme();
+  const [timelineData, setTimelineData] = useState([]);
+
+  useEffect(() => {
+    fetchExperience().then(setTimelineData);
+  }, []);
 
   return (
     <section id="experience" className="py-24 relative">
